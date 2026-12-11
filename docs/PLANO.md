@@ -7,9 +7,9 @@
 
 > Atualizado em 10/12/2026. Ao retomar num chat novo, comece por aqui.
 
-- **Fase:** 0 — Ambiente. Feito: #1, #2, #3, #4, #5 (README e licença MIT, falta só o commit). Ferramentas instaladas; o SDK .NET 10 é fixado pelo `global.json`.
-- **Próximo passo:** primeiro commit direto na `main` com `Closes #5` (#6), push, e depois a proteção da `main`. Só quando o Lucas pedir.
-- **Atenção:** ainda **não há nenhum commit**. Tudo (`CLAUDE.md`, `README.md`, `README.en.md`, `LICENSE`, `docs/`, `.gitignore`, `global.json`) existe só na máquina, até o primeiro commit da #6. Commit e push só quando o Lucas pedir.
+- **Fase:** 0 — Ambiente, concluída (#1 a #6). A `main` está protegida (ruleset "Protect main") e o fluxo de PR foi testado no primeiro PR. Ferramentas instaladas; o SDK .NET 10 é fixado pelo `global.json`.
+- **Próximo passo:** Fase 1, começando pela solution `Tomei.slnx` (#7), depois os value objects de unidade (#30) e a regra de conversão de dose (#9), que o Lucas escreve com os testes.
+- **Atenção:** daqui para frente, tudo entra na `main` por branch + PR (GitHub Flow). Nem o Lucas consegue mais dar push direto na `main`: cada tarefa é uma branch `tipo/<nº>-descricao` e um PR com `Closes #<nº>`.
 - **Pendências do Lucas (no navegador):** no Project, trocar a visualização para Board (View → Layout → Board) e conferir se os workflows "Item closed" e "Pull request merged" mandam o card para **Feito**.
 - **Jeito de trabalhar:** o Lucas escreve as regras de domínio e os testes, com explicação e revisão; quando ele pedir, o Claude faz e explica. Explicações em `aprendizado/` (fora do git).
 
@@ -155,7 +155,7 @@ Homologação e produção entram junto com a tarefa de deploy da Fase 1. Produ�
 - [x] Criar o repositório público `tomei` no GitHub e ligar ao repositório local (07/12/2026) (#3)
 - [x] Configurar o GitHub: milestones, labels, issues das Fases 0 e 1, quadro do Project (07/12/2026) (#4)
 - [x] README inicial em PT e EN: o problema, o objetivo, a stack, a arquitetura, o roadmap e o aviso de saúde; licença MIT (10/12/2026) (#5). A issue fecha com o primeiro commit (`Closes #5`).
-- [ ] Primeiro commit (esqueleto) direto na `main`; depois, proteger a `main` (PR obrigatório + CI verde) (#6)
+- [x] Primeiro commit (esqueleto) direto na `main` (`a669000`) e proteção da `main` por ruleset: PR obrigatório, só squash merge, sem force push nem exclusão (10/12/2026). O check do CI entra na regra com a #22 (#6)
 
 ## Fase 1 — Núcleo: domínio, API e banco (cerca de 2 semanas)
 
@@ -229,3 +229,6 @@ O MCP vem antes do front (decisão em `docs/decisoes/0005-mcp-antes-do-front.md`
 - 10/12/2026 — Ferramentas instaladas (#1): .NET SDK 10.0.405 fixado por `global.json` (o SDK 11 também está no Mac), Docker 29.10.1, Node 26.15.0. Decidido não usar Kubernetes (registrado na decisão 0004). Criada a seção "Estado atual" e a regra de atualizar os arquivos ao fim de cada tarefa, para retomar em chats novos.
 - 10/12/2026 — Rascunho do README em português e inglês (#5): problema, funcionalidades, aviso de saúde, stack, arquitetura, roadmap. Sem o nome do medicamento nem dados pessoais.
 - 10/12/2026 — README revisado pelo Lucas: mantém o LinkedIn, licença MIT. O nome do medicamento saiu do `CLAUDE.md` e do `PLANO.md` antes do primeiro commit (o repositório público fala só em "medicação injetável com ampola e seringa").
+- 10/12/2026 — Primeiro commit na `main` (`a669000`) e push: plano, decisões 0001 a 0005, README em PT e EN, licença MIT, `global.json`. A #5 fechou pelo `Closes #5`.
+- 10/12/2026 — `main` protegida por ruleset (#6): PR obrigatório (sem aprovação mínima, porque é um dev só), só squash merge, conversas resolvidas, sem force push nem exclusão, sem exceção para admin.
+- 10/12/2026 — Primeiro PR (branch `docs/6-phase-0-status`) com o status da Fase 0 e `Closes #6`.
