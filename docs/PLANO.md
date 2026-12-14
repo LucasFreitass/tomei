@@ -5,12 +5,13 @@
 
 ## Estado atual
 
-> Atualizado em 10/12/2026. Ao retomar num chat novo, comece por aqui.
+> Atualizado em 14/12/2026. Ao retomar num chat novo, comece por aqui.
 
 - **Fase:** 0 — Ambiente, concluída (#1 a #6). A `main` está protegida (ruleset "Protect main") e o fluxo de PR foi testado no primeiro PR. Ferramentas instaladas; o SDK .NET 10 é fixado pelo `global.json`.
 - **Próximo passo:** Fase 1, começando pela solution `Tomei.slnx` (#7), depois os value objects de unidade (#30) e a regra de conversão de dose (#9), que o Lucas escreve com os testes.
 - **Atenção:** daqui para frente, tudo entra na `main` por branch + PR (GitHub Flow). Nem o Lucas consegue mais dar push direto na `main`: cada tarefa é uma branch `tipo/<nº>-descricao` e um PR com `Closes #<nº>`.
 - **Pendências do Lucas (no navegador):** no Project, trocar a visualização para Board (View → Layout → Board) e conferir se os workflows "Item closed" e "Pull request merged" mandam o card para **Feito**.
+- **LinkedIn:** a cada avanço (fase concluída, entrega relevante na `main`, mudança de stack ou de escopo), atualizar também os textos do projeto no LinkedIn e as competências (regra no `CLAUDE.md`, #41).
 - **Jeito de trabalhar:** o Lucas escreve as regras de domínio e os testes, com explicação e revisão; quando ele pedir, o Claude faz e explica. Explicações em `aprendizado/` (fora do git).
 
 ## Objetivo
@@ -232,3 +233,4 @@ O MCP vem antes do front (decisão em `docs/decisoes/0005-mcp-antes-do-front.md`
 - 10/12/2026 — Primeiro commit na `main` (`a669000`) e push: plano, decisões 0001 a 0005, README em PT e EN, licença MIT, `global.json`. A #5 fechou pelo `Closes #5`.
 - 10/12/2026 — `main` protegida por ruleset (#6): PR obrigatório (sem aprovação mínima, porque é um dev só), só squash merge, conversas resolvidas, sem force push nem exclusão, sem exceção para admin.
 - 10/12/2026 — Primeiro PR (branch `docs/6-phase-0-status`) com o status da Fase 0 e `Closes #6`.
+- 14/12/2026 — Regra nova no `CLAUDE.md` (#41): a cada avanço do projeto, atualizar também os textos do projeto no LinkedIn e as competências vinculadas. O passo a passo e a tabela de competências por fase ficam na pasta de carreira, fora do repositório.
