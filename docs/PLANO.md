@@ -5,10 +5,10 @@
 
 ## Estado atual
 
-> Atualizado em 14/12/2026. Ao retomar num chat novo, comece por aqui.
+> Atualizado em 16/12/2026. Ao retomar num chat novo, comece por aqui.
 
-- **Fase:** 0 — Ambiente, concluída (#1 a #6). A `main` está protegida (ruleset "Protect main") e o fluxo de PR foi testado no primeiro PR. Ferramentas instaladas; o SDK .NET 10 é fixado pelo `global.json`.
-- **Próximo passo:** Fase 1, começando pela solution `Tomei.slnx` (#7), depois os value objects de unidade (#30) e a regra de conversão de dose (#9), que o Lucas escreve com os testes.
+- **Fase:** 1 — Núcleo, começada. A solution `Tomei.slnx` (#7) está pronta na branch `feat/7-solution-structure`, aguardando o PR (build e testes passando; decisão 0006).
+- **Próximo passo:** abrir o PR da #7 e fazer o merge; depois os value objects de unidade (#30), que o Lucas escreve com os testes, e a regra de conversão de dose (#9).
 - **Atenção:** daqui para frente, tudo entra na `main` por branch + PR (GitHub Flow). Nem o Lucas consegue mais dar push direto na `main`: cada tarefa é uma branch `tipo/<nº>-descricao` e um PR com `Closes #<nº>`.
 - **Pendências do Lucas (no navegador):** no Project, trocar a visualização para Board (View → Layout → Board) e conferir se os workflows "Item closed" e "Pull request merged" mandam o card para **Feito**.
 - **LinkedIn:** a cada avanço (fase concluída, entrega relevante na `main`, mudança de stack ou de escopo), atualizar também os textos do projeto no LinkedIn e as competências (regra no `CLAUDE.md`, #41).
@@ -161,7 +161,7 @@ Homologação e produção entram junto com a tarefa de deploy da Fase 1. Produ�
 ## Fase 1 — Núcleo: domínio, API e banco (cerca de 2 semanas)
 
 **Domínio** (escrito junto com os testes unitários; começar pela conversão de dose)
-- [ ] Solution `Tomei.slnx` com os projetos Domain, Api e os dois de testes (#7)
+- [x] Solution `Tomei.slnx` com os projetos Domain, Api e os dois de testes (16/12/2026): configuração comum em `Directory.Build.props`, versões centralizadas, xUnit v3 no Microsoft.Testing.Platform, teste de arquitetura do Domain e health check com teste de fumaça (decisão 0006) (#7)
 - [ ] Value objects de unidade (mg, mL, unidades de seringa) (#30)
 - [ ] Entidades (#8)
 - [ ] Regra 1: conversão de dose (#9)
@@ -234,3 +234,4 @@ O MCP vem antes do front (decisão em `docs/decisoes/0005-mcp-antes-do-front.md`
 - 10/12/2026 — `main` protegida por ruleset (#6): PR obrigatório (sem aprovação mínima, porque é um dev só), só squash merge, conversas resolvidas, sem force push nem exclusão, sem exceção para admin.
 - 10/12/2026 — Primeiro PR (branch `docs/6-phase-0-status`) com o status da Fase 0 e `Closes #6`.
 - 14/12/2026 — Regra nova no `CLAUDE.md` (#41): a cada avanço do projeto, atualizar também os textos do projeto no LinkedIn e as competências vinculadas. O passo a passo e a tabela de competências por fase ficam na pasta de carreira, fora do repositório.
+- 16/12/2026 — Solution criada (#7): Domain, Api e os dois projetos de teste; avisos como erro, Central Package Management, xUnit v3 no Microsoft.Testing.Platform, teste que impede o Domain de depender de pacotes e `/health` com teste via `WebApplicationFactory` (decisão 0006).
