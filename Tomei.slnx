@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Tomei.Api/Tomei.Api.csproj" />
+    <Project Path="src/Tomei.Domain/Tomei.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Tomei.Api.Tests/Tomei.Api.Tests.csproj" />
+    <Project Path="tests/Tomei.Domain.Tests/Tomei.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
