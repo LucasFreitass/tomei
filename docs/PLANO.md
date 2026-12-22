@@ -5,12 +5,12 @@
 
 ## Estado atual
 
-> Atualizado em 16/12/2026. Ao retomar num chat novo, comece por aqui.
+> Atualizado em 22/12/2026. Ao retomar num chat novo, comece por aqui.
 
-- **Fase:** 1 — Núcleo, começada. A solution `Tomei.slnx` (#7) está pronta na branch `feat/7-solution-structure`, aguardando o PR (build e testes passando; decisão 0006).
-- **Próximo passo:** abrir o PR da #7 e fazer o merge; depois os value objects de unidade (#30), que o Lucas escreve com os testes, e a regra de conversão de dose (#9).
+- **Fase:** 1 — Núcleo. Solution na `main` (#7, PR #43). Value objects de unidade prontos (#30) na branch `feat/30-unit-value-objects`, escritos pelo Lucas a partir do `Milligrams` (decisão 0007); falta o commit e o PR.
+- **Próximo passo:** PR da #30; depois a conversão de dose (#9), que traz a entidade `Syringe` e a concentração da ampola.
 - **Atenção:** daqui para frente, tudo entra na `main` por branch + PR (GitHub Flow). Nem o Lucas consegue mais dar push direto na `main`: cada tarefa é uma branch `tipo/<nº>-descricao` e um PR com `Closes #<nº>`.
-- **Pendências do Lucas (no navegador):** no Project, trocar a visualização para Board (View → Layout → Board) e conferir se os workflows "Item closed" e "Pull request merged" mandam o card para **Feito**.
+- **Pendências do Lucas (no navegador):** no Project, trocar a visualização para Board (View → Layout → Board) e ligar os workflows (Project → ⋯ → Workflows): "Item closed" e "Pull request merged" → **Feito**, "Pull request linked to issue" → **Em revisão**. Na #7 nenhum deles moveu o card; foi movido à mão.
 - **LinkedIn:** a cada avanço (fase concluída, entrega relevante na `main`, mudança de stack ou de escopo), atualizar também os textos do projeto no LinkedIn e as competências (regra no `CLAUDE.md`, #41).
 - **Jeito de trabalhar:** o Lucas escreve as regras de domínio e os testes, com explicação e revisão; quando ele pedir, o Claude faz e explica. Explicações em `aprendizado/` (fora do git).
 
@@ -162,7 +162,7 @@ Homologação e produção entram junto com a tarefa de deploy da Fase 1. Produ�
 
 **Domínio** (escrito junto com os testes unitários; começar pela conversão de dose)
 - [x] Solution `Tomei.slnx` com os projetos Domain, Api e os dois de testes (16/12/2026): configuração comum em `Directory.Build.props`, versões centralizadas, xUnit v3 no Microsoft.Testing.Platform, teste de arquitetura do Domain e health check com teste de fumaça (decisão 0006) (#7)
-- [ ] Value objects de unidade (mg, mL, unidades de seringa) (#30)
+- [x] Value objects de unidade (22/12/2026): `Milligrams`, `Milliliters` e `SyringeUnits` como `readonly record struct` com `decimal`, nunca negativos; `SyringeUnits` sem soma, porque a unidade depende da escala da seringa (decisão 0007) (#30)
 - [ ] Entidades (#8)
 - [ ] Regra 1: conversão de dose (#9)
 - [ ] Regra 2: próxima dose e agenda (#10)
@@ -235,3 +235,5 @@ O MCP vem antes do front (decisão em `docs/decisoes/0005-mcp-antes-do-front.md`
 - 10/12/2026 — Primeiro PR (branch `docs/6-phase-0-status`) com o status da Fase 0 e `Closes #6`.
 - 14/12/2026 — Regra nova no `CLAUDE.md` (#41): a cada avanço do projeto, atualizar também os textos do projeto no LinkedIn e as competências vinculadas. O passo a passo e a tabela de competências por fase ficam na pasta de carreira, fora do repositório.
 - 16/12/2026 — Solution criada (#7): Domain, Api e os dois projetos de teste; avisos como erro, Central Package Management, xUnit v3 no Microsoft.Testing.Platform, teste que impede o Domain de depender de pacotes e `/health` com teste via `WebApplicationFactory` (decisão 0006).
+- 16/12/2026 — PR #43 mergeado, #7 fechada. As automações do Project não moveram o card (ficou como pendência). Começada a #30 (value objects de unidade), com o Lucas escrevendo o código e os testes.
+- 22/12/2026 — Value objects de unidade (#30): o Claude escreveu o `Milligrams` e um teste; o Lucas escreveu os demais testes, o `Milliliters` e o `SyringeUnits`. A revisão tirou `+` e `-` do `SyringeUnits` (unidade relativa à escala da seringa). 37 testes no domínio (decisão 0007).
